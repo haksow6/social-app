@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Social App</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.socket.io/4.6.1/socket.io.min.js"></script>
+</head>
+<body>
+<div id="authModal">
+  <div class="auth-card">
+    <h1>Social App</h1>
+    <input id="username" placeholder="Username (ada angka)">
+    <input id="password" type="password" placeholder="Password (min 8 karakter)">
+    <input id="displayName" placeholder="Display Name">
+    <button onclick="register()">Register</button>
+    <button onclick="login()">Login</button>
+  </div>
+</div>
+
+<div id="app" style="display:none;">
+  <div class="topbar">
+    <div class="logo">Social App</div>
+    <div class="profile-btn" onclick="openProfile()"></div>
+  </div>
+  <div class="container">
+    <div class="sidebar">
+      <button onclick="switchMode('reel')">Reels</button>
+      <button onclick="switchMode('post')">Create Post</button>
+    </div>
+    <div class="main">
+      <div id="postForm" class="post-form" style="display:none;">
+        <input type="file" id="imageInput" accept="image/*">
+        <input type="text" id="postText" placeholder="Tulis sesuatu...">
+        <button onclick="createPost()">Post</button>
+      </div>
+      <div id="feed" class="feed"></div>
+    </div>
+  </div>
+</div>
+
+<div id="profileModal" class="profile-modal" style="display:none;">
+  <div class="profile-card">
+    <h2>Profile</h2>
+    <img id="avatarPreview" src="" class="avatar-preview">
+    <input type="file" id="avatarInput" accept="image/*">
+    <input type="text" id="profileDisplayName">
+    <input type="text" id="bioInput" placeholder="Bio">
+    <button onclick="updateProfile()">Update</button>
+    <button onclick="closeProfile()">Close</button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
